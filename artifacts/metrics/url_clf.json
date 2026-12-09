@@ -1,0 +1,97 @@
+{
+  "best_model": "random_forest",
+  "calibrated_test": {
+    "threshold": 0.05,
+    "precision": 0.9982653946227233,
+    "recall_tpr": 1.0,
+    "fpr": 0.0014970059880239522,
+    "f1": 0.9991319444444444,
+    "roc_auc": 0.999625748502994,
+    "pr_auc": 0.9991319444444444,
+    "confusion_matrix": {
+      "tn": 1334,
+      "fp": 2,
+      "fn": 0,
+      "tp": 1151
+    }
+  },
+  "model_comparison": {
+    "logreg": {
+      "threshold": 0.15427201832910453,
+      "precision": 0.9854202401372213,
+      "recall_tpr": 0.998262380538662,
+      "fpr": 0.012724550898203593,
+      "f1": 0.991799741044454,
+      "roc_auc": 0.9999174110510516,
+      "pr_auc": 0.9999046532074525,
+      "confusion_matrix": {
+        "tn": 1319,
+        "fp": 17,
+        "fn": 2,
+        "tp": 1149
+      }
+    },
+    "random_forest": {
+      "threshold": 0.105,
+      "precision": 0.9804088586030665,
+      "recall_tpr": 1.0,
+      "fpr": 0.01721556886227545,
+      "f1": 0.9901075268817204,
+      "roc_auc": 0.999998049079946,
+      "pr_auc": 0.9999977361630508,
+      "confusion_matrix": {
+        "tn": 1313,
+        "fp": 23,
+        "fn": 0,
+        "tp": 1151
+      }
+    },
+    "xgboost": {
+      "threshold": 0.05000000074505806,
+      "precision": 0.9922413793103448,
+      "recall_tpr": 1.0,
+      "fpr": 0.006736526946107785,
+      "f1": 0.9961055819991346,
+      "roc_auc": 0.9999967484665768,
+      "pr_auc": 0.999996222560676,
+      "confusion_matrix": {
+        "tn": 1327,
+        "fp": 9,
+        "fn": 0,
+        "tp": 1151
+      }
+    }
+  },
+  "url_only_ablation": {
+    "threshold": 0.0514155775308609,
+    "precision": 0.9787052810902896,
+    "recall_tpr": 0.998262380538662,
+    "fpr": 0.0187125748502994,
+    "f1": 0.9883870967741936,
+    "roc_auc": 0.9989920246388198,
+    "pr_auc": 0.9993719752527558,
+    "confusion_matrix": {
+      "tn": 1311,
+      "fp": 25,
+      "fn": 2,
+      "tp": 1149
+    }
+  },
+  "top_15_features": {
+    "infra_domain_age_days": 0.2956346642277545,
+    "infra_young_domain": 0.17843860131719447,
+    "infra_free_cert": 0.1364372430052106,
+    "infra_asn_shared_count": 0.07661083181643065,
+    "infra_hosting_asn": 0.06444225785135792,
+    "url_is_https": 0.062749457483524,
+    "url_path_length": 0.05184584620907515,
+    "infra_ns_shared_count": 0.030497638393782087,
+    "infra_suspicious_ns": 0.017366252761342727,
+    "url_special_chars": 0.0171725573444063,
+    "url_length": 0.017141166539262984,
+    "url_digits": 0.014563000051486292,
+    "url_entropy": 0.01209040147693528,
+    "url_brand_fuzz_sim": 0.007077660501328921,
+    "url_high_risk_tld": 0.0054258608878694995
+  }
+}

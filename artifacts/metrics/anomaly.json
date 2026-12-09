@@ -1,0 +1,8 @@
+{
+  "label_note": "anomalous \u2014 candidate for investigation (not confirmed malicious)",
+  "mean_anomaly_score": 0.31719501348788165,
+  "precision_at_50": 0.6,
+  "precision_at_100": 0.58,
+  "precision_at_200": 0.58,
+  "precision_at_500": 0.546
+}
