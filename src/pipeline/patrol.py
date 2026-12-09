@@ -1,6 +1,8 @@
 """Task 14a: End-to-end digital patrol pipeline for streaming/batch items."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
+import json
 from typing import Any
 
 import joblib
@@ -44,18 +46,7 @@ class PatrolEngine:
         else:
             emb = cached_emb
 
-        safe_item = {
-            "asn": "",
-            "nameserver": "",
-            "ip": "",
-            "cert_issuer": "",
-            "domain_age_days": 365,
-            "first_seen": "2026-12-01T00:00:00",
-            "last_seen": "2026-12-01T01:00:00",
-            "observation_count": 1,
-            **item,
-        }
-        row_df = pd.DataFrame([safe_item])
+        row_df = pd.DataFrame([item])
         inf_df = InfraFeatureExtractor().fit(row_df).transform(row_df)
         tmp_df = TemporalFeatureExtractor().fit(row_df).transform(row_df)
 
@@ -78,12 +69,23 @@ class PatrolEngine:
         threat_score = float(self.fuse_art["model"].predict_proba(X_f)[0, 1])
         is_threat = bool(threat_score >= self.fuse_art["threshold"])
 
-        return {
+        result = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "record_id": item.get("record_id", "live_item"),
+            "url": url or "",
+            "text_preview": text[:120],
             "threat_score": round(threat_score, 4),
             "is_threat": is_threat,
             "pred_category": pred_cat,
             "p_url": round(p_url, 4),
-            "p_text": round(p_txt, 4),
+            "p_text": round(p_text, 4),
             "anomaly_score": round(anom_score, 4),
+            "risk_score": round(threat_score * 100.0, 2),
+            "risk_tier": "Critical" if threat_score >= 0.80 else "High" if threat_score >= 0.60 else "Medium" if threat_score >= 0.35 else "Low",
         }
+        if item.get("write_audit_log", False):
+            log_dir = resolve_path(self.cfg["paths"]["artifacts_dir"]) / "logs"
+            log_dir.mkdir(parents=True, exist_ok=True)
+            with open(log_dir / "patrol_audit.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(result) + "\n")
+        return result

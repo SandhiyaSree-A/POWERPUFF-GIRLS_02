@@ -235,9 +235,9 @@ elif page == "🔍 Analyze Content":
 
     from src.pipeline.patrol import PatrolEngine
 
-    res = PatrolEngine().score_item({"url": active_url, "raw_text": active_text, "asn": "AS14061", "domain_age_days": 12})
-    risk_val = round(res["threat_score"] * 100.0, 1)
-    tier_lbl = "Critical" if risk_val >= 80 else "High" if risk_val >= 60 else "Medium" if risk_val >= 35 else "Low"
+    res = PatrolEngine().score_item({"url": active_url, "raw_text": active_text, "asn": "AS14061", "domain_age_days": 12, "write_audit_log": True})
+    risk_val = res["risk_score"]
+    tier_lbl = res["risk_tier"]
 
     st.markdown("---")
     r_col1, r_col2, r_col3 = st.columns([1.6, 1.0, 1.2])
@@ -274,6 +274,21 @@ elif page == "🔍 Analyze Content":
             """,
             unsafe_allow_html=True,
         )
+
+    st.markdown("#### 📋 Live Classification, Analysis & Risk Prioritisation Log")
+    st.code(
+        f"[{res['timestamp']}] INPUT url={res['url'] or 'N/A'} | text='{res['text_preview']}'\n"
+        f"  -> URL_CLF_PROB={res['p_url']:.4f} | TEXT_CLF_PROB={res['p_text']:.4f} | ANOMALY_SCORE={res['anomaly_score']:.4f} (Candidate)\n"
+        f"  -> FUSION_THREAT_SCORE={res['threat_score']:.4f} | IS_THREAT={res['is_threat']} | CATEGORY={res['pred_category']}\n"
+        f"  -> RISK_SCORE={res['risk_score']}/100 | RISK_TIER={res['risk_tier']} | LOGGED=artifacts/logs/patrol_audit.jsonl",
+        language="text",
+    )
+    audit_path = ART_DIR / "logs" / "patrol_audit.jsonl"
+    if audit_path.exists():
+        audit_rows = [json.loads(line) for line in audit_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if audit_rows:
+            st.markdown("#### Recent Audit Log History (`artifacts/logs/patrol_audit.jsonl`)")
+            st.dataframe(pd.DataFrame(audit_rows).iloc[::-1].head(20), use_container_width=True)
 
     st.markdown("#### Similar Threats in Top Candidate Campaigns")
     st.dataframe(
