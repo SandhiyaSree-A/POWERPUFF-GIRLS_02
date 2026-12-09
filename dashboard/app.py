@@ -15,37 +15,73 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PROC_DIR = REPO_ROOT / "data" / "processed"
 ART_DIR = REPO_ROOT / "artifacts"
 
-st.set_page_config(page_title="ThreatMesh | CTI & Campaign Discovery", page_icon="🛡️", layout="wide")
+st.set_page_config(
+    page_title="ThreatMesh | Cyber Threat Intelligence",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded",
+)
 
-# Custom ThreatMesh Dark-Purple Cyber Theme CSS
+# Custom ThreatMesh Dark-Navy & Neon-Violet CSS
 st.markdown(
     """
     <style>
-    .stApp { background-color: #090d16; color: #e2e8f0; }
-    section[data-testid="stSidebar"] { background-color: #0d1220; border-right: 1px solid #2e1d54; }
-    .tm-header {
-        display: flex; align-items: center; justify-content: space-between;
-        padding: 12px 20px; border-radius: 12px; margin-bottom: 16px;
-        background: linear-gradient(90deg, #111827 0%, #1a1033 100%);
-        border: 1px solid #6d28d9; box-shadow: 0 0 18px rgba(124, 58, 237, 0.25);
+    .stApp {
+        background: radial-gradient(circle at top right, #1a103d 0%, #0b0d17 45%, #070811 100%);
+        color: #e2e8f0;
+    }
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #101326 0%, #0b0d17 100%);
+        border-right: 1px solid rgba(139, 92, 246, 0.25);
     }
     .tm-card {
-        background: #111827; border: 1px solid #2e1d54; border-radius: 12px;
-        padding: 16px; margin-bottom: 12px;
+        background: rgba(19, 22, 41, 0.85);
+        border: 1px solid rgba(139, 92, 246, 0.30);
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 0 24px rgba(124, 58, 237, 0.12);
+        margin-bottom: 14px;
     }
-    .tm-hero-box {
-        background: linear-gradient(135deg, #111827 0%, #17102a 100%);
-        border: 1.5px solid #7c3aed; border-radius: 14px; padding: 18px;
-        box-shadow: 0 0 22px rgba(139, 92, 246, 0.22); margin-bottom: 14px;
+    .tm-glow {
+        border: 1.5px solid #8b5cf6;
+        box-shadow: 0 0 28px rgba(139, 92, 246, 0.28);
+    }
+    .tm-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 18px;
+        background: rgba(19, 22, 41, 0.9);
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+    .tm-badge-crit {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+        border: 1px solid #ef4444;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+    .tm-badge-cand {
+        background: rgba(139, 92, 246, 0.2);
+        color: #c4b5fd;
+        border: 1px solid #8b5cf6;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
     }
     .tm-step {
-        background: #161b2e; border: 1px solid #3b2670; border-radius: 10px;
-        padding: 10px; text-align: center; font-size: 0.85rem;
+        background: rgba(30, 27, 75, 0.6);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center;
+        font-size: 13px;
     }
-    .tm-badge-crit { background: #dc2626; color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
-    .tm-badge-high { background: #ea580c; color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
-    .tm-badge-med { background: #d97706; color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
-    .tm-badge-low { background: #059669; color: #fff; padding: 3px 10px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -71,219 +107,227 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def risk_gauge(score: float, tier: str) -> go.Figure:
-    color = "#ef4444" if score >= 80 else "#f97316" if score >= 60 else "#eab308" if score >= 35 else "#22c55e"
+def make_risk_gauge(score: float, tier: str) -> go.Figure:
+    color = "#ef4444" if score >= 80 else "#f59e0b" if score >= 60 else "#8b5cf6" if score >= 35 else "#10b981"
     fig = go.Figure(
-        go.Indicator(
-            mode="gauge+number",
-            value=score,
-            number={"suffix": "/100", "font": {"size": 28, "color": "#f8fafc"}},
-            title={"text": f"Risk Score ({tier})", "font": {"size": 14, "color": "#cbd5e1"}},
-            gauge={
-                "axis": {"range": [0, 100], "tickcolor": "#475569"},
-                "bar": {"color": color},
-                "bgcolor": "#1e293b",
-                "borderwidth": 0,
-            },
+        go.Pie(
+            values=[score, max(0.0, 100.0 - score)],
+            hole=0.74,
+            marker_colors=[color, "rgba(255,255,255,0.08)"],
+            textinfo="none",
+            hoverinfo="skip",
+            sort=False,
         )
     )
-    fig.update_layout(height=210, margin=dict(l=15, r=15, t=40, b=10), paper_bgcolor="rgba(0,0,0,0)")
+    fig.update_layout(
+        showlegend=False,
+        margin=dict(l=6, r=6, t=6, b=6),
+        height=170,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        annotations=[
+            dict(
+                text=f"<b>{int(round(score))}</b><br><span style='font-size:11px;color:#94a3b8'>/100 • {tier}</span>",
+                x=0.5,
+                y=0.5,
+                font=dict(size=24, color="#f8fafc"),
+                showarrow=False,
+            )
+        ],
+    )
     return fig
 
 
 df, campaigns, ranked_camps, trends = load_data()
 latency_m = load_json(ART_DIR / "metrics" / "latency.json")
 
-# Top Header
-h_col1, h_col2 = st.columns([3, 1.3])
-with h_col1:
-    st.markdown(
-        """
-        <div class="tm-header">
-            <div>
-                <span style="font-size:1.35rem;font-weight:800;color:#f8fafc;">🛡️ ThreatMesh</span>
-                <span style="color:#94a3b8;margin-left:12px;">Intelligent Digital Patrolling &amp; Cyber Threat Intelligence System</span>
-            </div>
+# Top Header Bar
+st.markdown(
+    """
+    <div class="tm-header">
+        <div>
+            <span style="font-size:20px;font-weight:700;color:#f8fafc;">🛡️ ThreatMesh</span>
+            <span style="color:#94a3b8;margin-left:12px;font-size:14px;">Intelligent Digital Patrolling &amp; Cyber Threat Intelligence System</span>
         </div>
-        """,
-        unsafe_allow_html=True,
-    )
-with h_col2:
-    global_q = st.text_input("Search", placeholder="Search campaign, domain, URL...", label_visibility="collapsed")
+        <div>
+            <span class="tm-badge-cand">Candidate Correlation Mode • Offline Safe</span>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Sidebar Navigation
 st.sidebar.markdown("### 🛡️ ThreatMesh")
 page = st.sidebar.radio(
     "Navigation",
     [
-        "Analyze Content",
-        "Dashboard",
-        "Digital Patrolling",
-        "Campaign Analysis",
-        "Threat Graph",
-        "Risk Prioritisation",
-        "Reports & Dossier",
+        "🏠 Dashboard",
+        "🔍 Analyze Content",
+        "📡 Digital Patrolling",
+        "🗂️ Campaign Analysis",
+        "🕸️ Threat Graph",
+        "📊 Risk Prioritisation",
+        "📄 Reports & Dossier",
     ],
-    index=0,
+    label_visibility="collapsed",
 )
 st.sidebar.markdown("---")
-st.sidebar.caption("All campaign clusters & anomalies are **Candidate** hypotheses for investigation.")
+st.sidebar.caption("All campaign clusters and anomaly scores are **Candidate** hypotheses for analyst investigation.")
 
-if global_q:
-    q_low = global_q.lower()
-    hits = df[
-        df["url"].fillna("").str.lower().str.contains(q_low, regex=False)
-        | df["domain"].fillna("").str.lower().str.contains(q_low, regex=False)
-        | df["candidate_campaign_id"].fillna("").str.lower().str.contains(q_low, regex=False)
-    ].head(25)
-    st.info(f"Global search matches for `{global_q}`: {len(hits)} shown")
-    st.dataframe(hits[["record_id", "modality", "pred_category", "domain", "risk_score", "risk_tier", "candidate_campaign_id"]], use_container_width=True)
-
-if page == "Analyze Content":
-    st.markdown('<div class="tm-hero-box"><h3>🎯 Analyze Digital Content</h3><p style="color:#94a3b8;margin-bottom:8px;">Check any URL, message, advertisement or image text for potential cyber threats and candidate campaign links.</p>', unsafe_allow_html=True)
-    tab_url, tab_txt, tab_img = st.tabs(["🔗 URL Scanner", "📄 Text Analysis", "🖼️ Image / Ad Scan"])
-
-    with tab_url:
-        u_in = st.text_input("Enter a URL", value="https://paypal-secure-verify.xyz/auth/login", key="u_scan")
-        analyze_u = st.button("🔍 Analyze URL", type="primary")
-    with tab_txt:
-        t_in = st.text_area("Paste message / SMS / ad text", value="Urgent: Your PayPal account has been suspended. Verify immediately at https://paypal-secure-verify.xyz/auth/login", key="t_scan")
-        analyze_t = st.button("🔍 Analyze Text", type="primary")
-    with tab_img:
-        img_file = st.file_uploader("Upload Ad / Screenshot (PNG/JPG)", type=["png", "jpg", "jpeg"])
-        img_caption = st.text_input("Ad text / OCR snippet (optional)", value="SBI Reward: Update your KYC now to claim ₹5,000")
-        analyze_i = st.button("🔍 Analyze Ad", type="primary")
-    st.markdown("</div>", unsafe_allow_html=True)
-
-    # How it Works 5-step pipeline bar
-    s1, s2, s3, s4, s5 = st.columns(5)
-    s1.markdown('<div class="tm-step"><b>1. Input Content</b><br><span style="color:#94a3b8;">URL / Text / Image</span></div>', unsafe_allow_html=True)
-    s2.markdown('<div class="tm-step"><b>2. AI Detection</b><br><span style="color:#94a3b8;">Phishing / Scam / Bot</span></div>', unsafe_allow_html=True)
-    s3.markdown('<div class="tm-step"><b>3. Campaign Correlation</b><br><span style="color:#94a3b8;">Candidate Clustering</span></div>', unsafe_allow_html=True)
-    s4.markdown('<div class="tm-step"><b>4. Risk Scoring</b><br><span style="color:#94a3b8;">0 – 100 Prioritisation</span></div>', unsafe_allow_html=True)
-    s5.markdown('<div class="tm-step"><b>5. Threat Report</b><br><span style="color:#94a3b8;">Evidence + STIX 2.1</span></div>', unsafe_allow_html=True)
-
-    run_scan = analyze_u or analyze_t or analyze_i
-    scan_url = u_in if analyze_u else ""
-    scan_txt = t_in if analyze_t else (img_caption if analyze_i else f"Security alert for {u_in}")
-
-    if run_scan or True:
-        from src.pipeline.patrol import PatrolEngine
-
-        res = PatrolEngine().score_item({"url": scan_url or u_in, "raw_text": scan_txt, "asn": "AS14061", "domain_age_days": 12})
-        risk_val = round(res["threat_score"] * 100, 1)
-        tier = "Critical" if risk_val >= 80 else "High" if risk_val >= 60 else "Medium" if risk_val >= 35 else "Low"
-        badge_cls = "tm-badge-crit" if tier == "Critical" else "tm-badge-high" if tier == "High" else "tm-badge-med" if tier == "Medium" else "tm-badge-low"
-
-        st.markdown("### ✅ Analysis Result")
-        r1, r2, r3 = st.columns([1.4, 1.0, 1.2])
-        with r1:
-            st.markdown(
-                f"""
-                <div class="tm-card">
-                    <span class="{badge_cls}">{'⚠️ Threat Detected' if res['is_threat'] else '✅ Low Risk'}</span>
-                    <h4 style="margin-top:10px;">Category: {res['pred_category']}</h4>
-                    <p style="color:#94a3b8;font-size:0.9rem;">
-                        <b>URL:</b> <code>{scan_url or u_in}</code><br>
-                        <b>URL Model Prob:</b> {res['p_url']:.3f} | <b>Text Model Prob:</b> {res['p_text']:.3f}<br>
-                        <b>Anomaly Score:</b> {res['anomaly_score']:.3f} (candidate)
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        with r2:
-            st.plotly_chart(risk_gauge(risk_val, tier), use_container_width=True)
-        with r3:
-            domains = re.findall(r"https?://([^/]+)", scan_url or u_in)
-            st.markdown(
-                f"""
-                <div class="tm-card">
-                    <h5>Detected Entities</h5>
-                    <p style="font-size:0.88rem;color:#cbd5e1;">
-                        🌐 <b>Domain:</b> {domains[0] if domains else 'N/A'}<br>
-                        🏷️ <b>Predicted Class:</b> {res['pred_category']}<br>
-                        🔗 <b>Candidate Match:</b> {ranked_camps.iloc[0]['candidate_campaign_id'] if len(ranked_camps) else 'None'}
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-
-        # Bottom row: Related Campaign + Similar Threats
-        b1, b2 = st.columns([1, 1.5])
-        with b1:
-            st.markdown("#### 🕸️ Related Candidate Campaign")
-            if campaigns:
-                c0 = campaigns[0]
-                st.markdown(
-                    f"""
-                    <div class="tm-card">
-                        <b>{c0['candidate_campaign_id']}</b> (Candidate)<br>
-                        <span style="color:#94a3b8;">Size: {c0['size']} items | Signals: {', '.join(c0['signals_fired'])}</span>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-        with b2:
-            st.markdown("#### 📋 Similar Threats in Top Candidate Campaign")
-            top_sim = df[df["candidate_campaign_id"].notna()].sort_values("risk_score", ascending=False).head(5)
-            st.dataframe(top_sim[["modality", "pred_category", "risk_score", "risk_tier", "first_seen"]], use_container_width=True)
-
-elif page == "Dashboard":
+if page == "🏠 Dashboard":
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("Total Items", f"{len(df):,}")
     c2.metric("Flagged Threats", f"{int(df['is_threat'].sum()):,}")
     c3.metric("Candidate Campaigns", f"{len(campaigns):,}")
     c4.metric("Critical Alerts", f"{int((df['risk_tier'] == 'Critical').sum()):,}")
-    c5.metric("Avg Latency", f"{latency_m.get('cache_on', {}).get('mean_ms', 0.0):.1f} ms")
+    c5.metric("Avg Latency", f"{latency_m.get('cache_on', {}).get('mean_ms', 0):.1f} ms")
 
     col1, col2 = st.columns(2)
     with col1:
         cat_counts = df[df["is_threat"] == 1]["pred_category"].value_counts().reset_index()
         cat_counts.columns = ["Category", "Count"]
-        st.plotly_chart(px.bar(cat_counts, x="Category", y="Count", title="Threat Category Mix", template="plotly_dark"), use_container_width=True)
+        fig = px.bar(cat_counts, x="Category", y="Count", title="Threat Category Mix", color_discrete_sequence=["#8b5cf6"])
+        fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#e2e8f0")
+        st.plotly_chart(fig, use_container_width=True)
     with col2:
         mod_counts = df[df["is_threat"] == 1]["modality"].value_counts().reset_index()
         mod_counts.columns = ["Modality", "Count"]
-        st.plotly_chart(px.pie(mod_counts, names="Modality", values="Count", title="Threat Modality Mix", template="plotly_dark"), use_container_width=True)
-    st.plotly_chart(px.line(trends, x="week", y="count", color="pred_category", title="Weekly Threat Volume Trends", template="plotly_dark"), use_container_width=True)
+        fig2 = px.pie(mod_counts, names="Modality", values="Count", title="Threat Modality Mix", hole=0.45)
+        fig2.update_layout(paper_bgcolor="rgba(0,0,0,0)", font_color="#e2e8f0")
+        st.plotly_chart(fig2, use_container_width=True)
 
-elif page == "Digital Patrolling":
-    st.subheader("📡 Digital Patrolling Feed (Simulated)")
-    tier_f = st.multiselect("Risk Tier", ["Critical", "High", "Medium", "Low"], default=["Critical", "High"])
+elif page == "🔍 Analyze Content":
+    st.markdown("### Analyze Digital Content")
+    st.caption("Check any URL, message, or advertisement text for potential cyber threats and candidate campaign links.")
+
+    tab_url, tab_txt, tab_ad = st.tabs(["🔗 URL Scanner", "📝 Text Analysis", "🖼️ Image / Ad Scan"])
+    with tab_url:
+        u_in = st.text_input("Enter a URL (e.g., https://sbi-kyc-offer.xyz)", "https://paypal-secure-verify.xyz/auth/login")
+        t_in_url = st.text_input("Optional surrounding message", "Urgent: Verify your account immediately to avoid suspension.")
+        run_url = st.button("🔍 Analyze URL", type="primary")
+    with tab_txt:
+        t_in = st.text_area("Paste SMS, email, or social post", "Congratulations! You won a $1000 Amazon Gift Card. Claim now at https://amzn-prize-claim.xyz")
+        run_txt = st.button("🔍 Analyze Text", type="primary")
+    with tab_ad:
+        ad_in = st.text_area("Paste Ad / Landing Page Copy", "Hiring Remote Microsoft Intern! Earn $45/hr, pay onboarding fee at https://msft-intern-hire.top")
+        run_ad = st.button("🔍 Analyze Ad", type="primary")
+
+    st.markdown("#### How it Works?")
+    s1, s2, s3, s4, s5 = st.columns(5)
+    s1.markdown('<div class="tm-step"><b>1. Input Content</b><br>URL / Text / Ad</div>', unsafe_allow_html=True)
+    s2.markdown('<div class="tm-step"><b>2. AI Detection</b><br>Phishing / Scam / Bot</div>', unsafe_allow_html=True)
+    s3.markdown('<div class="tm-step"><b>3. Campaign Correlation</b><br>Finds related threats</div>', unsafe_allow_html=True)
+    s4.markdown('<div class="tm-step"><b>4. Risk Scoring</b><br>0 – 100 Tier</div>', unsafe_allow_html=True)
+    s5.markdown('<div class="tm-step"><b>5. Threat Report</b><br>Evidence + STIX</div>', unsafe_allow_html=True)
+
+    active_url, active_text = None, None
+    if run_url:
+        active_url, active_text = u_in, t_in_url
+    elif run_txt:
+        urls = re.findall(r"https?://\S+", t_in)
+        active_url, active_text = (urls[0] if urls else ""), t_in
+    elif run_ad:
+        urls = re.findall(r"https?://\S+", ad_in)
+        active_url, active_text = (urls[0] if urls else ""), ad_in
+    else:
+        active_url, active_text = "https://paypal-secure-verify.xyz/auth/login", "Urgent: Verify your PayPal account immediately!"
+
+    from src.pipeline.patrol import PatrolEngine
+
+    res = PatrolEngine().score_item({"url": active_url, "raw_text": active_text, "asn": "AS14061", "domain_age_days": 12})
+    risk_val = round(res["threat_score"] * 100.0, 1)
+    tier_lbl = "Critical" if risk_val >= 80 else "High" if risk_val >= 60 else "Medium" if risk_val >= 35 else "Low"
+
+    st.markdown("---")
+    r_col1, r_col2, r_col3 = st.columns([1.6, 1.0, 1.2])
+    with r_col1:
+        badge_cls = "tm-badge-crit" if res["is_threat"] else "tm-badge-cand"
+        status_txt = "⚠️ Threat Detected" if res["is_threat"] else "✅ Low Risk / Benign"
+        st.markdown(
+            f"""
+            <div class="tm-card tm-glow">
+                <span class="{badge_cls}">{status_txt}</span>
+                <h3 style="margin-top:10px;color:#f8fafc;">{res['pred_category'].replace('_', ' ').title()}</h3>
+                <p style="color:#cbd5e1;font-size:13px;">
+                    <b>URL:</b> <code>{active_url or 'N/A'}</code><br>
+                    <b>URL Model Prob:</b> {res['p_url']:.3f} | <b>Text Model Prob:</b> {res['p_text']:.3f}<br>
+                    <b>Anomaly Score:</b> {res['anomaly_score']:.3f} (Candidate)
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with r_col2:
+        st.plotly_chart(make_risk_gauge(risk_val, tier_lbl), use_container_width=True)
+    with r_col3:
+        st.markdown(
+            f"""
+            <div class="tm-card">
+                <b style="color:#c4b5fd;">Detected Entities</b>
+                <p style="font-size:13px;color:#cbd5e1;margin-top:8px;">
+                    • <b>Category:</b> {res['pred_category']}<br>
+                    • <b>URL Present:</b> {'Yes' if active_url else 'No'}<br>
+                    • <b>Candidate Status:</b> Unconfirmed Hypothesis
+                </p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    st.markdown("#### Similar Threats in Top Candidate Campaigns")
+    st.dataframe(
+        df[df["is_threat"] == 1][["record_id", "modality", "pred_category", "brand_target", "risk_score", "risk_tier", "candidate_campaign_id", "raw_text"]]
+        .sort_values("risk_score", ascending=False)
+        .head(8),
+        use_container_width=True,
+    )
+
+elif page == "📡 Digital Patrolling":
+    st.markdown("### Digital Patrolling — Live Simulated Feed")
+    tier_f = st.multiselect("Filter by Risk Tier", ["Critical", "High", "Medium", "Low"], default=["Critical", "High"])
+    cat_f = st.multiselect("Filter by Category", sorted(df["pred_category"].dropna().unique()), default=[])
     sub = df[df["is_threat"] == 1]
     if tier_f:
         sub = sub[sub["risk_tier"].isin(tier_f)]
-    st.dataframe(sub[["record_id", "first_seen", "source_dataset", "modality", "pred_category", "brand_target", "risk_score", "risk_tier", "candidate_campaign_id"]].head(100), use_container_width=True)
+    if cat_f:
+        sub = sub[sub["pred_category"].isin(cat_f)]
+    st.dataframe(
+        sub[["record_id", "first_seen", "source_dataset", "modality", "pred_category", "brand_target", "risk_score", "risk_tier", "candidate_campaign_id"]]
+        .sort_values("first_seen", ascending=False)
+        .head(100),
+        use_container_width=True,
+    )
 
-elif page == "Campaign Analysis":
-    st.subheader("🧩 Candidate Campaign Analysis")
+elif page == "🗂️ Campaign Analysis":
+    st.markdown("### Candidate Campaign Analysis & Emerging Trends")
     st.dataframe(ranked_camps, use_container_width=True)
-    if campaigns:
-        cid_sel = st.selectbox("Inspect Candidate Campaign", ranked_camps["candidate_campaign_id"].tolist())
-        st.json(next((c for c in campaigns if c["candidate_campaign_id"] == cid_sel), {}))
+    fig_t = px.line(trends, x="week", y="count", color="pred_category", title="Weekly Threat Volume by Category")
+    fig_t.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font_color="#e2e8f0")
+    st.plotly_chart(fig_t, use_container_width=True)
 
-elif page == "Threat Graph":
-    st.subheader("🕸️ Interactive Entity & Candidate Campaign Graph")
+elif page == "🕸️ Threat Graph":
+    st.markdown("### Interactive Candidate Campaign Threat Graph")
     html_graph = ART_DIR / "graphs" / "campaigns_graph.html"
     if html_graph.exists():
         components.html(html_graph.read_text(encoding="utf-8"), height=660, scrolling=True)
+    else:
+        st.info("Graph HTML not found. Run `campaigns` stage first.")
 
-elif page == "Risk Prioritisation":
-    st.subheader("📊 Risk Prioritisation Queue")
+elif page == "📊 Risk Prioritisation":
+    st.markdown("### Prioritised Risk Queue (0–100)")
     top_r = df.sort_values("risk_score", ascending=False).head(30)
-    st.dataframe(top_r[["record_id", "pred_category", "brand_target", "risk_score", "risk_tier", "factor_breakdown"]], use_container_width=True)
+    st.dataframe(top_r[["record_id", "pred_category", "brand_target", "risk_score", "risk_tier", "candidate_campaign_id", "factor_breakdown"]], use_container_width=True)
 
-elif page == "Reports & Dossier":
-    st.subheader("📑 CTI Reports, STIX 2.1 Bundle & Model Metrics")
+elif page == "📄 Reports & Dossier":
+    st.markdown("### Threat Intelligence Reports, STIX 2.1 & Model Metrics")
     rep_dir = ART_DIR / "reports"
-    for f in sorted(rep_dir.glob("*.html")):
-        st.download_button(f"Download {f.name}", f.read_bytes(), file_name=f.name, mime="text/html")
+    cols = st.columns(3)
+    for idx, f in enumerate(sorted(rep_dir.glob("*.html"))):
+        cols[idx % 3].download_button(f"📥 {f.name}", f.read_bytes(), file_name=f.name, mime="text/html")
     stix_p = ART_DIR / "stix" / "bundle.json"
     if stix_p.exists():
-        st.download_button("Download STIX 2.1 Bundle (bundle.json)", stix_p.read_bytes(), file_name="bundle.json", mime="application/json")
-    st.markdown("### Model & System Metrics")
-    for name in ["threat_identification.json", "url_clf.json", "text_clf.json", "campaign_correlation.json", "risk_ranking.json", "latency.json"]:
-        with st.expander(name):
-            st.json(load_json(ART_DIR / "metrics" / name))
+        st.download_button("📥 Download STIX 2.1 Bundle (bundle.json)", stix_p.read_bytes(), file_name="bundle.json", mime="application/json")
+    st.markdown("---")
+    st.markdown("#### Consolidated Model & System Metrics")
+    st.json(load_json(ART_DIR / "metrics" / "summary.json"))
