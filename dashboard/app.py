@@ -201,17 +201,63 @@ elif page == "🔍 Analyze Content":
     st.markdown("### Analyze Digital Content")
     st.caption("Check any URL, message, or advertisement text for potential cyber threats and candidate campaign links.")
 
-    tab_url, tab_txt, tab_ad = st.tabs(["🔗 URL Scanner", "📝 Text Analysis", "🖼️ Image / Ad Scan"])
+    tab_url, tab_txt, tab_ad = st.tabs(["🔗 URL Scanner", "📝 Text Analysis", "🖼️ Image / Video / Ad Scan"])
     with tab_url:
-        u_in = st.text_input("Enter a URL (e.g., https://sbi-kyc-offer.xyz)", "https://paypal-secure-verify.xyz/auth/login")
-        t_in_url = st.text_input("Optional surrounding message", "Urgent: Verify your account immediately to avoid suspension.")
-        run_url = st.button("🔍 Analyze URL", type="primary")
+        u_in = st.text_input("Enter a URL (e.g., https://sbi-kyc-offer.xyz)", "https://www.g00gle.com/", key="url_input")
+        t_in_url = st.text_input("Optional surrounding message", "Urgent: Verify your account immediately to avoid suspension.", key="url_msg_input")
+        if st.button("🔍 Analyze URL", type="primary", key="btn_url"):
+            st.session_state["active_url"] = u_in
+            st.session_state["active_text"] = t_in_url
+            st.session_state["active_qr"] = None
     with tab_txt:
-        t_in = st.text_area("Paste SMS, email, or social post", "Congratulations! You won a $1000 Amazon Gift Card. Claim now at https://amzn-prize-claim.xyz")
-        run_txt = st.button("🔍 Analyze Text", type="primary")
+        t_in = st.text_area("Paste SMS, email, or social post", "Congratulations! You won a $1000 Amazon Gift Card. Claim now at https://amzn-prize-claim.xyz", key="txt_input")
+        if st.button("🔍 Analyze Text", type="primary", key="btn_txt"):
+            urls = re.findall(r"https?://\S+", t_in)
+            st.session_state["active_url"] = urls[0] if urls else ""
+            st.session_state["active_text"] = t_in
+            st.session_state["active_qr"] = None
     with tab_ad:
-        ad_in = st.text_area("Paste Ad / Landing Page Copy", "Hiring Remote Microsoft Intern! Earn $45/hr, pay onboarding fee at https://msft-intern-hire.top")
-        run_ad = st.button("🔍 Analyze Ad", type="primary")
+        ad_in = st.text_area("Paste Ad / Poster Copy (optional)", "Scan QR or visit https://msft-intern-hire.top for instant reward!", key="ad_input")
+        media_file = st.file_uploader("Upload Ad Poster Image or Video (PNG/JPG/MP4/MOV) for QR Code Scan", type=["png", "jpg", "jpeg", "webp", "mp4", "mov", "avi"], key="ad_media")
+        if st.button("🔍 Analyze Ad / Media", type="primary", key="btn_ad"):
+            qr_payloads: list[str] = []
+            if media_file is not None:
+                import tempfile
+                import cv2
+                import numpy as np
+
+                det = cv2.QRCodeDetector()
+                suffix = Path(media_file.name).suffix.lower()
+                if suffix in {".png", ".jpg", ".jpeg", ".webp"}:
+                    file_bytes = np.asarray(bytearray(media_file.read()), dtype=np.uint8)
+                    img = cv2.imdecode(file_bytes, cv2.IMREAD_COLOR)
+                    if img is not None:
+                        data, _, _ = det.detectAndDecode(img)
+                        if data:
+                            qr_payloads.append(data)
+                else:
+                    with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                        tmp.write(media_file.read())
+                        tmp_path = tmp.name
+                    cap = cv2.VideoCapture(tmp_path)
+                    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+                    step = max(1, total_frames // 15) if total_frames > 0 else 15
+                    idx = 0
+                    while cap.isOpened():
+                        ret, frame = cap.read()
+                        if not ret:
+                            break
+                        if idx % step == 0:
+                            data, _, _ = det.detectAndDecode(frame)
+                            if data and data not in qr_payloads:
+                                qr_payloads.append(data)
+                        idx += 1
+                    cap.release()
+            combined_text = f"{ad_in} {' '.join(qr_payloads)}".strip()
+            urls = re.findall(r"https?://\S+", combined_text)
+            st.session_state["active_url"] = urls[0] if urls else (qr_payloads[0] if qr_payloads else "")
+            st.session_state["active_text"] = combined_text
+            st.session_state["active_qr"] = qr_payloads if qr_payloads else ["No QR code detected in media"]
 
     st.markdown("#### How it Works?")
     s1, s2, s3, s4, s5 = st.columns(5)
@@ -221,17 +267,10 @@ elif page == "🔍 Analyze Content":
     s4.markdown('<div class="tm-step"><b>4. Risk Scoring</b><br>0 – 100 Tier</div>', unsafe_allow_html=True)
     s5.markdown('<div class="tm-step"><b>5. Threat Report</b><br>Evidence + STIX</div>', unsafe_allow_html=True)
 
-    active_url, active_text = None, None
-    if run_url:
-        active_url, active_text = u_in, t_in_url
-    elif run_txt:
-        urls = re.findall(r"https?://\S+", t_in)
-        active_url, active_text = (urls[0] if urls else ""), t_in
-    elif run_ad:
-        urls = re.findall(r"https?://\S+", ad_in)
-        active_url, active_text = (urls[0] if urls else ""), ad_in
-    else:
-        active_url, active_text = "https://paypal-secure-verify.xyz/auth/login", "Urgent: Verify your PayPal account immediately!"
+    active_url = st.session_state.get("active_url", "https://www.g00gle.com/")
+    active_text = st.session_state.get("active_text", "Urgent: Verify your account immediately to avoid suspension.")
+    if st.session_state.get("active_qr"):
+        st.info(f"📷 **QR Scanner Output:** {', '.join(st.session_state['active_qr'])}")
 
     from src.pipeline.patrol import PatrolEngine
 
