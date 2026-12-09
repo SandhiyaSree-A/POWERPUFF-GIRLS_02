@@ -78,7 +78,7 @@ class PatrolEngine:
             "is_threat": is_threat,
             "pred_category": pred_cat,
             "p_url": round(p_url, 4),
-            "p_text": round(p_text, 4),
+            "p_text": round(p_txt, 4),
             "anomaly_score": round(anom_score, 4),
             "risk_score": round(threat_score * 100.0, 2),
             "risk_tier": "Critical" if threat_score >= 0.80 else "High" if threat_score >= 0.60 else "Medium" if threat_score >= 0.35 else "Low",
