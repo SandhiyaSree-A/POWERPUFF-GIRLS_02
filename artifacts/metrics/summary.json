@@ -1,0 +1,236 @@
+{
+  "threat_identification": {
+    "precision": 0.9552599758162031,
+    "recall": 0.957962813257882,
+    "f1": 0.9566094853683148,
+    "roc_auc": 0.9944126681566938
+  },
+  "url_classifier": {
+    "threshold": 0.05,
+    "precision": 0.9982653946227233,
+    "recall_tpr": 1.0,
+    "fpr": 0.0014970059880239522,
+    "f1": 0.9991319444444444,
+    "roc_auc": 0.999625748502994,
+    "pr_auc": 0.9991319444444444,
+    "confusion_matrix": {
+      "tn": 1334,
+      "fp": 2,
+      "fn": 0,
+      "tp": 1151
+    }
+  },
+  "text_classifier_coarse": {
+    "accuracy": 0.8947787963332005,
+    "macro_f1": 0.6474460279834673,
+    "classification_report": {
+      "impersonation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "normal": {
+        "precision": 0.9356287425149701,
+        "recall": 0.903179190751445,
+        "f1-score": 0.9191176470588235,
+        "support": 1384.0
+      },
+      "phishing": {
+        "precision": 0.7669902912621359,
+        "recall": 0.8061224489795918,
+        "f1-score": 0.7860696517412935,
+        "support": 98.0
+      },
+      "scam": {
+        "precision": 0.8715509039010466,
+        "recall": 0.8980392156862745,
+        "f1-score": 0.8845968131337518,
+        "support": 1020.0
+      },
+      "accuracy": 0.8947787963332005,
+      "macro avg": {
+        "precision": 0.6435424844195381,
+        "recall": 0.6518352138543279,
+        "f1-score": 0.6474460279834673,
+        "support": 2509.0
+      },
+      "weighted avg": {
+        "precision": 0.9003814867132226,
+        "recall": 0.8947787963332005,
+        "f1-score": 0.8973225981651993,
+        "support": 2509.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        1250,
+        0,
+        134
+      ],
+      [
+        17,
+        1,
+        79,
+        1
+      ],
+      [
+        2,
+        85,
+        17,
+        916
+      ]
+    ]
+  },
+  "text_classifier_fine": {
+    "accuracy": 0.8860103626943006,
+    "macro_f1": 0.5810247009348954,
+    "classification_report": {
+      "benign": {
+        "precision": 0.9524922118380063,
+        "recall": 0.8836705202312138,
+        "f1-score": 0.9167916041979011,
+        "support": 1384.0
+      },
+      "brand_impersonation": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "fake_job_internship_scam": {
+        "precision": 0.6277372262773723,
+        "recall": 0.9347826086956522,
+        "f1-score": 0.7510917030567685,
+        "support": 92.0
+      },
+      "financial_fraud": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "phishing": {
+        "precision": 0.7804878048780488,
+        "recall": 0.6530612244897959,
+        "f1-score": 0.7111111111111111,
+        "support": 98.0
+      },
+      "prize_reward_scam": {
+        "precision": 0.6545454545454545,
+        "recall": 1.0,
+        "f1-score": 0.7912087912087912,
+        "support": 36.0
+      },
+      "sms_spam_smishing": {
+        "precision": 0.875268817204301,
+        "recall": 0.919774011299435,
+        "f1-score": 0.896969696969697,
+        "support": 885.0
+      },
+      "accuracy": 0.8860103626943006,
+      "macro avg": {
+        "precision": 0.5557902163918832,
+        "recall": 0.6273269092451567,
+        "f1-score": 0.5810247009348954,
+        "support": 2509.0
+      },
+      "weighted avg": {
+        "precision": 0.8970368236224833,
+        "recall": 0.8860103626943006,
+        "f1-score": 0.8887726600564787,
+        "support": 2509.0
+      }
+    }
+  },
+  "text_cross_dataset": {
+    "accuracy": 0.5406147091108672,
+    "macro_f1": 0.4766443084304106
+  },
+  "social_classifier": {
+    "best_model": "random_forest",
+    "accuracy": 0.9915966386554622,
+    "precision": 0.9943502824858758,
+    "recall": 0.9887640449438202,
+    "f1": 0.9915492957746479,
+    "classification_report": {
+      "0": {
+        "precision": 0.9888888888888889,
+        "recall": 0.994413407821229,
+        "f1-score": 0.9916434540389972,
+        "support": 358.0
+      },
+      "1": {
+        "precision": 0.9943502824858758,
+        "recall": 0.9887640449438202,
+        "f1-score": 0.9915492957746479,
+        "support": 356.0
+      },
+      "accuracy": 0.9915966386554622,
+      "macro avg": {
+        "precision": 0.9916195856873824,
+        "recall": 0.9915887263825246,
+        "f1-score": 0.9915963749068226,
+        "support": 714.0
+      },
+      "weighted avg": {
+        "precision": 0.9916119366767423,
+        "recall": 0.9915966386554622,
+        "f1-score": 0.9915965067811424,
+        "support": 714.0
+      }
+    }
+  },
+  "anomaly_detector": {
+    "label_note": "anomalous \u2014 candidate for investigation (not confirmed malicious)",
+    "mean_anomaly_score": 0.31719501348788165,
+    "precision_at_50": 0.6,
+    "precision_at_100": 0.58,
+    "precision_at_200": 0.58,
+    "precision_at_500": 0.546
+  },
+  "campaign_correlation": {
+    "ari": 0.07815057163018324,
+    "nmi": 0.5203518955087814,
+    "homogeneity": 0.4454302671011239,
+    "completeness": 0.6255737642727731,
+    "pairwise_precision": 0.004351675871058276,
+    "pairwise_recall": 0.35470377975511447,
+    "pairwise_f1": 0.008597868967297128
+  },
+  "risk_ranking": {
+    "risk_model": {
+      "ndcg_at_10": 0.6966857098013234,
+      "ndcg_at_20": 0.7351999978024288,
+      "spearman_rho": 0.7523963976909566,
+      "top_20_precision": 0.85
+    },
+    "confidence_only_baseline": {
+      "ndcg_at_10": 0.9017976361395158,
+      "ndcg_at_20": 0.8593477309160078,
+      "spearman_rho": 0.7964963193309408,
+      "top_20_precision": 0.9
+    }
+  },
+  "latency": {
+    "n_items_cached": 1000,
+    "n_items_uncached": 50,
+    "cache_on": {
+      "mean_ms": 171.701,
+      "median_ms": 108.997,
+      "p95_ms": 398.017
+    },
+    "cache_off": {
+      "mean_ms": 793.67,
+      "median_ms": 180.654,
+      "p95_ms": 688.858
+    }
+  }
+}

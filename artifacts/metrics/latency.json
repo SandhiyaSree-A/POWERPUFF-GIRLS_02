@@ -1,0 +1,14 @@
+{
+  "n_items_cached": 1000,
+  "n_items_uncached": 50,
+  "cache_on": {
+    "mean_ms": 171.701,
+    "median_ms": 108.997,
+    "p95_ms": 398.017
+  },
+  "cache_off": {
+    "mean_ms": 793.67,
+    "median_ms": 180.654,
+    "p95_ms": 688.858
+  }
+}
