@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>CTI Report: CAND_CAMP_001</title>
+<style>body{font-family:Arial,sans-serif;max-width:960px;margin:24px auto;line-height:1.5;color:#222}
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;background:#b91c1c;color:#fff;font-weight:bold}
+.caveat{background:#fef3c7;border-left:4px solid #d97706;padding:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f3f4f6}</style>
+</head>
+<body>
+<h1>Candidate Campaign Report: CAND_CAMP_001</h1>
+<p><span class="badge">Risk Tier: Critical</span> | <strong>Status:</strong> Candidate (Unconfirmed Attribution) | <strong>Size:</strong> 78 items</p>
+<div class="caveat"><strong>Caveat:</strong> Similarity, clustering, and anomaly scores are hypotheses to investigate, not proof of common ownership or confirmed attribution.</div>
+<h2>Executive Summary</h2>
+<p>Window: 2026-06-04T21:00:00 to 2026-11-30T16:00:00. Triggered by signals: <code>hdbscan_fused_cluster, content_similarity</code>. Mean threat score: 1.000.</p>
+<h2>Targets &amp; Infrastructure</h2>
+<ul>
+  <li><strong>Brand Targets:</strong> {'Netflix': 16, 'Amazon': 10, 'Microsoft': 8, 'Binance': 8, 'GovTax': 8, 'PayPal': 6, 'WellsFargo': 6, 'Chase': 6, 'LinkedIn': 4, 'FedEx': 4, 'Apple': 2}</li>
+  <li><strong>Categories:</strong> {'brand_impersonation': 28, 'financial_fraud': 12, 'sms_spam_smishing': 12, 'fake_job_internship_scam': 10, 'phishing': 10, 'prize_reward_scam': 6}</li>
+  <li><strong>Shared ASNs:</strong> {'AS9009': 22, 'AS20473': 14, 'AS24940': 10}</li>
+  <li><strong>Shared Nameservers:</strong> {'ns2.offshore-host.xyz': 22, 'ns1.namecheap-dns.org': 18, 'ns1.fastflux-dns.biz': 14}</li>
+</ul>
+<h2>Evidence Snippets (with Source References)</h2>
+<table><tr><th>Record ID</th><th>Source Dataset</th><th>Snippet</th></tr>
+
+<tr><td>syn_000023</td><td>synthetic_campaign</td><td>Hiring Remote LinkedIn Intern! Earn $45/hr, no experience needed. Renew at https://linkedin-secure-2-2.xyz/auth/login?id=212</td></tr>
+
+<tr><td>syn_000026</td><td>synthetic_campaign</td><td>Hiring Remote LinkedIn Intern! Earn $45/hr, no experience needed. Confirm at https://linkedin-secure-2-0.xyz/auth/login?id=215</td></tr>
+
+<tr><td>syn_000034</td><td>synthetic_campaign</td><td>Double your crypto with Netflix AI Trading Bot! Guaranteed 15% daily return. Update: https://netflix-secure-3-1.top/auth/login?id=36</td></tr>
+
+</table>
+<h2>Recommended Actions</h2>
+<ul>
+  <li>Review and block high-confidence IOCs (domains/URLs) in DNS/proxy blocklists.</li>
+  <li>Notify targeted brand security teams for takedown assessment.</li>
+  <li>Issue user advisory for observed lure patterns.</li>
+</ul>
+</body></html>

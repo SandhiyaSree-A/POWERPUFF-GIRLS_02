@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>CTI Report: CAND_CAMP_177</title>
+<style>body{font-family:Arial,sans-serif;max-width:960px;margin:24px auto;line-height:1.5;color:#222}
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;background:#b91c1c;color:#fff;font-weight:bold}
+.caveat{background:#fef3c7;border-left:4px solid #d97706;padding:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f3f4f6}</style>
+</head>
+<body>
+<h1>Candidate Campaign Report: CAND_CAMP_177</h1>
+<p><span class="badge">Risk Tier: Critical</span> | <strong>Status:</strong> Candidate (Unconfirmed Attribution) | <strong>Size:</strong> 141 items</p>
+<div class="caveat"><strong>Caveat:</strong> Similarity, clustering, and anomaly scores are hypotheses to investigate, not proof of common ownership or confirmed attribution.</div>
+<h2>Executive Summary</h2>
+<p>Window: 2026-06-07T00:00:00 to 2026-11-27T17:00:00. Triggered by signals: <code>hdbscan_fused_cluster, content_similarity, graph_louvain_community</code>. Mean threat score: 1.000.</p>
+<h2>Targets &amp; Infrastructure</h2>
+<ul>
+  <li><strong>Brand Targets:</strong> {'Amazon': 9, 'GovTax': 8, 'Binance': 8, 'PayPal': 7, 'FedEx': 6, 'Chase': 6, 'WellsFargo': 6, 'LinkedIn': 5, 'DHL': 3, 'Microsoft': 3, 'Netflix': 3, 'Apple': 2}</li>
+  <li><strong>Categories:</strong> {'fake_job_internship_scam': 34, 'prize_reward_scam': 25, 'brand_impersonation': 24, 'sms_spam_smishing': 24, 'phishing': 17, 'financial_fraud': 17}</li>
+  <li><strong>Shared ASNs:</strong> {'AS20473': 25, 'AS51167': 22, 'AS24940': 22}</li>
+  <li><strong>Shared Nameservers:</strong> {'ns2.offshore-host.xyz': 40, 'dns1.bulletproof-ns.top': 39, 'ns1.fastflux-dns.biz': 35}</li>
+</ul>
+<h2>Evidence Snippets (with Source References)</h2>
+<table><tr><th>Record ID</th><th>Source Dataset</th><th>Snippet</th></tr>
+
+<tr><td>syn_001266</td><td>synthetic_lone_malicious</td><td>Special notice: Verify your account details at https://lone-sec-1.xyz/p/1 immediately.</td></tr>
+
+<tr><td>syn_001269</td><td>synthetic_lone_malicious</td><td>Special notice: Verify your account details at https://lone-sec-4.xyz/p/4 immediately.</td></tr>
+
+<tr><td>syn_001272</td><td>synthetic_lone_malicious</td><td>Special notice: Verify your account details at https://lone-sec-7.xyz/p/7 immediately.</td></tr>
+
+</table>
+<h2>Recommended Actions</h2>
+<ul>
+  <li>Review and block high-confidence IOCs (domains/URLs) in DNS/proxy blocklists.</li>
+  <li>Notify targeted brand security teams for takedown assessment.</li>
+  <li>Issue user advisory for observed lure patterns.</li>
+</ul>
+</body></html>

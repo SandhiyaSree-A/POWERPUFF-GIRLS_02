@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>CTI Report: CAND_CAMP_201</title>
+<style>body{font-family:Arial,sans-serif;max-width:960px;margin:24px auto;line-height:1.5;color:#222}
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;background:#b91c1c;color:#fff;font-weight:bold}
+.caveat{background:#fef3c7;border-left:4px solid #d97706;padding:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#f3f4f6}</style>
+</head>
+<body>
+<h1>Candidate Campaign Report: CAND_CAMP_201</h1>
+<p><span class="badge">Risk Tier: Critical</span> | <strong>Status:</strong> Candidate (Unconfirmed Attribution) | <strong>Size:</strong> 39 items</p>
+<div class="caveat"><strong>Caveat:</strong> Similarity, clustering, and anomaly scores are hypotheses to investigate, not proof of common ownership or confirmed attribution.</div>
+<h2>Executive Summary</h2>
+<p>Window: 2026-07-02T10:00:00 to 2026-11-30T14:00:00. Triggered by signals: <code>hdbscan_fused_cluster, content_similarity, shared_infra_asn, shared_brand_target, graph_louvain_community</code>. Mean threat score: 1.000.</p>
+<h2>Targets &amp; Infrastructure</h2>
+<ul>
+  <li><strong>Brand Targets:</strong> {'Microsoft': 16, 'Binance': 14, 'Chase': 9}</li>
+  <li><strong>Categories:</strong> {'sms_spam_smishing': 39}</li>
+  <li><strong>Shared ASNs:</strong> {'AS51167': 15, 'AS14061': 15, 'AS20473': 9}</li>
+  <li><strong>Shared Nameservers:</strong> {'ns1.fastflux-dns.biz': 14, 'ns2.offshore-host.xyz': 14, 'ns1.cheap-reg.club': 9}</li>
+</ul>
+<h2>Evidence Snippets (with Source References)</h2>
+<table><tr><th>Record ID</th><th>Source Dataset</th><th>Snippet</th></tr>
+
+<tr><td>syn_000445</td><td>synthetic_campaign</td><td>[SMS] Microsoft Bank: Card locked. Claim identity at https://microsoft-secure-23-0.info/auth/login?id=230</td></tr>
+
+<tr><td>syn_000447</td><td>synthetic_campaign</td><td>[SMS] Microsoft Bank: Card locked. Re-verify identity at https://microsoft-secure-23-2.info/auth/login?id=232</td></tr>
+
+<tr><td>syn_000448</td><td>synthetic_campaign</td><td>[SMS] Microsoft Bank: Card locked. Redeem identity at https://microsoft-secure-23-3.info/auth/login?id=233</td></tr>
+
+</table>
+<h2>Recommended Actions</h2>
+<ul>
+  <li>Review and block high-confidence IOCs (domains/URLs) in DNS/proxy blocklists.</li>
+  <li>Notify targeted brand security teams for takedown assessment.</li>
+  <li>Issue user advisory for observed lure patterns.</li>
+</ul>
+</body></html>
