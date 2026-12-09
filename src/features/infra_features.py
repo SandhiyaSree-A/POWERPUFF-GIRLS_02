@@ -17,17 +17,17 @@ class InfraFeatureExtractor(BaseEstimator, TransformerMixin):
         self.ip_counts_: dict[str, int] = {}
 
     def fit(self, X: pd.DataFrame, y=None):
-        self.asn_counts_ = X["asn"].fillna("").value_counts().to_dict()
-        self.ns_counts_ = X["nameserver"].fillna("").value_counts().to_dict()
-        self.ip_counts_ = X["ip"].fillna("").value_counts().to_dict()
+        self.asn_counts_ = X.get("asn", pd.Series("", index=X.index)).fillna("").value_counts().to_dict()
+        self.ns_counts_ = X.get("nameserver", pd.Series("", index=X.index)).fillna("").value_counts().to_dict()
+        self.ip_counts_ = X.get("ip", pd.Series("", index=X.index)).fillna("").value_counts().to_dict()
         return self
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        age = pd.to_numeric(X["domain_age_days"], errors="coerce").fillna(365.0)
-        asn = X["asn"].fillna("").astype(str)
-        ns = X["nameserver"].fillna("").astype(str)
-        ip = X["ip"].fillna("").astype(str)
-        cert = X["cert_issuer"].fillna("").astype(str)
+        age = pd.to_numeric(X.get("domain_age_days", pd.Series(365.0, index=X.index)), errors="coerce").fillna(365.0)
+        asn = X.get("asn", pd.Series("", index=X.index)).fillna("").astype(str)
+        ns = X.get("nameserver", pd.Series("", index=X.index)).fillna("").astype(str)
+        ip = X.get("ip", pd.Series("", index=X.index)).fillna("").astype(str)
+        cert = X.get("cert_issuer", pd.Series("", index=X.index)).fillna("").astype(str)
 
         return pd.DataFrame({
             "infra_domain_age_days": age,

@@ -13,10 +13,10 @@ class TemporalFeatureExtractor(BaseEstimator, TransformerMixin):
         return self
 
     def transform(self, X: pd.DataFrame) -> pd.DataFrame:
-        fs = pd.to_datetime(X["first_seen"], errors="coerce")
-        ls = pd.to_datetime(X["last_seen"], errors="coerce")
+        fs = pd.to_datetime(X.get("first_seen", pd.Series(pd.NaT, index=X.index)), errors="coerce")
+        ls = pd.to_datetime(X.get("last_seen", pd.Series(pd.NaT, index=X.index)), errors="coerce")
         dur_hours = ((ls - fs).dt.total_seconds() / 3600.0).clip(lower=1.0).fillna(1.0)
-        obs = pd.to_numeric(X["observation_count"], errors="coerce").fillna(1.0)
+        obs = pd.to_numeric(X.get("observation_count", pd.Series(1.0, index=X.index)), errors="coerce").fillna(1.0)
         burst_rate = obs / dur_hours
 
         return pd.DataFrame({
