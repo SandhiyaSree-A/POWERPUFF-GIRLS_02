@@ -1,0 +1,96 @@
+project:
+  name: cti-campaign-discovery
+  seed: 42
+  log_level: INFO
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  processed_dir: data/processed
+  synthetic_dir: data/synthetic
+  artifacts_dir: artifacts
+  models_dir: artifacts/models
+  graphs_dir: artifacts/graphs
+  reports_dir: artifacts/reports
+  metrics_dir: artifacts/metrics
+  stix_dir: artifacts/stix
+  embeddings_cache: artifacts/embeddings
+
+data:
+  max_samples_per_dataset: 15000
+  twibot_max_nodes: 5000
+  synthetic:
+    n_planted_campaigns: 55
+    campaign_size_min: 8
+    campaign_size_max: 35
+    n_decoy_clusters: 12
+    decoy_size: 10
+    n_lone_suspicious: 400
+    n_lone_benign: 600
+    window_days: 180
+    reference_start_date: "2026-06-01"
+
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  time_split_quantile: 0.75
+
+models:
+  sbert_model: paraphrase-multilingual-MiniLM-L12-v2
+  url:
+    target_fpr: 0.01
+    calibration_method: isotonic
+  text:
+    tfidf_max_features: 15000
+    svm_c: 1.0
+  social:
+    n_estimators: 200
+  anomaly:
+    contamination: 0.10
+    n_estimators: 200
+  fusion:
+    threshold: 0.50
+
+campaign:
+  text_sim_threshold: 0.78
+  tfidf_sim_threshold: 0.55
+  time_window_days: 21
+  hdbscan_min_cluster_size: 5
+  hdbscan_min_samples: 3
+  min_independent_signals: 2
+  max_candidates_per_block: 50
+
+risk:
+  weights:
+    model_confidence: 0.25
+    category_impact: 0.20
+    brand_criticality: 0.15
+    campaign_size_growth: 0.15
+    infra_reuse: 0.10
+    recency: 0.08
+    victim_reach: 0.07
+  tiers:
+    critical: 80
+    high: 60
+    medium: 35
+    low: 0
+  category_severity:
+    financial_fraud: 1.0
+    phishing: 0.95
+    brand_impersonation: 0.90
+    malware_distribution: 0.95
+    sms_spam_smishing: 0.80
+    fake_job_internship_scam: 0.75
+    prize_reward_scam: 0.65
+    fake_social_account: 0.60
+    social_bot: 0.55
+    other_cybercrime: 0.70
+    benign: 0.0
+
+trends:
+  freq: W
+  zscore_threshold: 2.0
+  ewma_alpha: 0.35
+  min_growth_rate: 0.50
+  min_recent_count: 4
