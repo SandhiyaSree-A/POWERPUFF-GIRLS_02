@@ -44,7 +44,18 @@ class PatrolEngine:
         else:
             emb = cached_emb
 
-        row_df = pd.DataFrame([item])
+        safe_item = {
+            "asn": "",
+            "nameserver": "",
+            "ip": "",
+            "cert_issuer": "",
+            "domain_age_days": 365,
+            "first_seen": "2026-12-01T00:00:00",
+            "last_seen": "2026-12-01T01:00:00",
+            "observation_count": 1,
+            **item,
+        }
+        row_df = pd.DataFrame([safe_item])
         inf_df = InfraFeatureExtractor().fit(row_df).transform(row_df)
         tmp_df = TemporalFeatureExtractor().fit(row_df).transform(row_df)
 
