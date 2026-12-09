@@ -1,0 +1,42 @@
+{
+  "n_evaluated_records": 17368,
+  "n_candidate_campaigns": 226,
+  "ablation": {
+    "infra_only": {
+      "ari": 0.5222526670048178,
+      "nmi": 0.7965863980956136,
+      "homogeneity": 0.7579085129758074,
+      "completeness": 0.8394242250738483,
+      "pairwise_precision": 0.00523580460875442,
+      "pairwise_recall": 0.7411970492052627,
+      "pairwise_f1": 0.010398156797077507
+    },
+    "graph_louvain_only": {
+      "ari": 0.2651223864325543,
+      "nmi": 0.7191171108176493,
+      "homogeneity": 0.5614229972864235,
+      "completeness": 1.0,
+      "pairwise_precision": 0.00028002356124931353,
+      "pairwise_recall": 1.0,
+      "pairwise_f1": 0.000559890340011708
+    },
+    "hdbscan_fused": {
+      "ari": 0.07815057163018324,
+      "nmi": 0.5203518955087814,
+      "homogeneity": 0.4454302671011239,
+      "completeness": 0.6255737642727731,
+      "pairwise_precision": 0.004351675871058276,
+      "pairwise_recall": 0.35470377975511447,
+      "pairwise_f1": 0.008597868967297128
+    },
+    "ensemble_multi_signal": {
+      "ari": 0.07815057163018324,
+      "nmi": 0.5203518955087814,
+      "homogeneity": 0.4454302671011239,
+      "completeness": 0.6255737642727731,
+      "pairwise_precision": 0.004351675871058276,
+      "pairwise_recall": 0.35470377975511447,
+      "pairwise_f1": 0.008597868967297128
+    }
+  }
+}
