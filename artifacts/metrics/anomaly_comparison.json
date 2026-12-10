@@ -1,0 +1,19 @@
+{
+  "label_note": "anomalous \u2014 candidate for investigation",
+  "isolation_forest_infra_time": {
+    "precision_at_100": 0.58,
+    "precision_at_500": 0.546
+  },
+  "isolation_forest_infra_time_sbert_pca24": {
+    "precision_at_100": 0.9,
+    "precision_at_500": 0.794
+  },
+  "lof_infra_time_sbert_pca24": {
+    "precision_at_100": 1.0,
+    "precision_at_500": 0.998
+  },
+  "autoencoder_infra_time_sbert_pca24": {
+    "precision_at_100": 1.0,
+    "precision_at_500": 0.832
+  }
+}

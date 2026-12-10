@@ -8,7 +8,7 @@
 | Threat classification | Coarse Accuracy / Macro-F1 | Acc=0.8948, F1=0.6474 | Text modalities `test` | Cross-dataset F1=0.4766 (domain shift) |
 | Suspicious URL detection | TPR / FPR | TPR=1.0000, FPR=0.0015 | PhiUSIIL + synthetic URLs `test` | Calibrated for target FPR <= 1% |
 | Campaign correlation | ARI / NMI / Pairwise F1 | ARI=0.0782, NMI=0.5204, F1=0.0086 | Planted campaigns + decoys | Evaluated on synthetic `campaign_id_truth` |
-| Threat response | Avg detection latency | 171.70 ms (p95=398.02 ms) | 1,000 items (CPU, cache ON) | Cache OFF includes live SBERT encoding |
+| Threat response | Avg detection latency | 82.00 ms (p95=126.18 ms) | 1,000 items (CPU, cache ON) | Cache OFF includes live SBERT encoding |
 | Threat prioritisation | NDCG@20 / Spearman rho | NDCG@20=0.7352, rho=0.7524 | Unified dataset vs rubric | Reference severity is heuristic rubric |
 
 ## Honest Limitations & Ethical Considerations

@@ -1,0 +1,15 @@
+{
+  "before_pretrained": {
+    "precision": 0.9552599758162031,
+    "recall": 0.957962813257882,
+    "f1": 0.9566094853683148,
+    "roc_auc": 0.9944126681566938
+  },
+  "after_pretrained": {
+    "precision": 0.9552599758162031,
+    "recall": 0.957962813257882,
+    "f1": 0.9566094853683148,
+    "roc_auc": 0.9944126681566938
+  },
+  "note": "Remote M1/M2/M3 HF checkpoints unavailable; fusion unchanged."
+}

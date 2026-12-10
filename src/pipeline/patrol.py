@@ -33,13 +33,20 @@ class PatrolEngine:
             os.environ["HF_HUB_OFFLINE"] = "1"
             from sentence_transformers import SentenceTransformer
 
-            self.sbert_model = SentenceTransformer(self.cfg["models"]["sbert_model"], device="cpu", local_files_only=True)
+            self.sbert_model = SentenceTransformer(
+                self.cfg["models"]["sbert_model"],
+                device="cpu",
+                local_files_only=True,
+                model_kwargs={"low_cpu_mem_usage": False},
+            )
         return self.sbert_model
 
     def score_item(self, item: dict[str, Any], cached_emb: np.ndarray | None = None) -> dict[str, Any]:
         url = item.get("url")
         has_url = bool(url and isinstance(url, str) and url.strip())
-        text = str(item.get("raw_text") or "")
+        text = str(item.get("raw_text") or "").strip()
+        if not text and has_url:
+            text = str(url)
 
         if cached_emb is None:
             emb = self._get_sbert().encode([text or "empty"], normalize_embeddings=True)[0]
@@ -52,9 +59,14 @@ class PatrolEngine:
 
         p_url = 0.0
         if has_url:
-            u_feats = pd.DataFrame([extract_single_url_features(url)])
+            u_dict = extract_single_url_features(url)
+            u_feats = pd.DataFrame([u_dict])
             X_u = pd.concat([u_feats, inf_df.reset_index(drop=True)], axis=1)[self.url_art["feature_columns"]]
-            p_url = float(self.url_art["model"].predict_proba(X_u)[0, 1])
+            p_url_model = float(self.url_art["model"].predict_proba(X_u)[0, 1])
+            # Lexical URL risk for live URLs without infra metadata (typosquatting, misleading brand, suspicious keywords)
+            is_typosquat = 0.70 <= u_dict["url_brand_fuzz_sim"] < 1.0
+            lex_risk = min(1.0, 0.35 * float(is_typosquat) + 0.40 * u_dict["url_misleading_brand"] + 0.25 * u_dict["url_high_risk_tld"] + 0.15 * min(3.0, u_dict["url_suspicious_kw_count"]))
+            p_url = max(p_url_model, lex_risk)
 
         sbert_coarse = self.txt_art["sbert_coarse"]
         normal_idx = list(sbert_coarse.classes_).index("normal")

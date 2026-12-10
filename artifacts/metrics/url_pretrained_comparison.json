@@ -1,0 +1,52 @@
+{
+  "baseline_rf": {
+    "threshold": 0.05,
+    "precision": 0.9982653946227233,
+    "recall_tpr": 1.0,
+    "fpr": 0.0014970059880239522,
+    "f1": 0.9991319444444444,
+    "roc_auc": 0.999625748502994,
+    "pr_auc": 0.9991319444444444,
+    "confusion_matrix": {
+      "tn": 1334,
+      "fp": 2,
+      "fn": 0,
+      "tp": 1151
+    }
+  },
+  "url_only_ablation": {
+    "threshold": 0.0514155775308609,
+    "precision": 0.9787052810902896,
+    "recall_tpr": 0.998262380538662,
+    "fpr": 0.0187125748502994,
+    "f1": 0.9883870967741936,
+    "roc_auc": 0.9989920246388198,
+    "pr_auc": 0.9993719752527558,
+    "confusion_matrix": {
+      "tn": 1311,
+      "fp": 25,
+      "fn": 2,
+      "tp": 1149
+    }
+  },
+  "pretrained_bert_url": {
+    "status": "skipped_unavailable",
+    "reason": "Remote HF download failed (network/DNS timeout)"
+  },
+  "with_pretrained": {
+    "threshold": 0.05,
+    "precision": 0.9982653946227233,
+    "recall_tpr": 1.0,
+    "fpr": 0.0014970059880239522,
+    "f1": 0.9991319444444444,
+    "roc_auc": 0.999625748502994,
+    "pr_auc": 0.9991319444444444,
+    "confusion_matrix": {
+      "tn": 1334,
+      "fp": 2,
+      "fn": 0,
+      "tp": 1151
+    }
+  },
+  "keep_pretrained": false
+}

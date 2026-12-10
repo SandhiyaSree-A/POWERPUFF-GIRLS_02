@@ -1,0 +1,31 @@
+{
+  "use_pretrained_false": {
+    "n_items_cached": 1000,
+    "n_items_uncached": 50,
+    "cache_on": {
+      "mean_ms": 82.005,
+      "median_ms": 75.267,
+      "p95_ms": 126.181
+    },
+    "cache_off": {
+      "mean_ms": 380.031,
+      "median_ms": 95.259,
+      "p95_ms": 141.377
+    }
+  },
+  "use_pretrained_true": {
+    "n_items_cached": 1000,
+    "n_items_uncached": 50,
+    "cache_on": {
+      "mean_ms": 82.005,
+      "median_ms": 75.267,
+      "p95_ms": 126.181
+    },
+    "cache_off": {
+      "mean_ms": 380.031,
+      "median_ms": 95.259,
+      "p95_ms": 141.377
+    }
+  },
+  "fast_mode_note": "Remote HF checkpoints skipped; latency matches baseline."
+}

@@ -223,14 +223,14 @@
     "n_items_cached": 1000,
     "n_items_uncached": 50,
     "cache_on": {
-      "mean_ms": 171.701,
-      "median_ms": 108.997,
-      "p95_ms": 398.017
+      "mean_ms": 82.005,
+      "median_ms": 75.267,
+      "p95_ms": 126.181
     },
     "cache_off": {
-      "mean_ms": 793.67,
-      "median_ms": 180.654,
-      "p95_ms": 688.858
+      "mean_ms": 380.031,
+      "median_ms": 95.259,
+      "p95_ms": 141.377
     }
   }
 }

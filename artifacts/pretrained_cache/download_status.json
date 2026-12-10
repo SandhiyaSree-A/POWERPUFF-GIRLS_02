@@ -1,0 +1,47 @@
+[
+  {
+    "key": "m1_url_main",
+    "slot": "M1_URL",
+    "repo_id": "ealvaradob/bert-phishing-url",
+    "status": "failed",
+    "revision": "1a87f6979f68",
+    "licence": "apache-2.0",
+    "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /ealvaradob/bert-phishing-url/resolve/main/model.safetensors (Caused by NameR"
+  },
+  {
+    "key": "m1_url_tiny",
+    "slot": "M1_URL_TINY",
+    "repo_id": "CrabInHoney/urlbert-tiny-v3-phishing-classifier",
+    "status": "failed",
+    "revision": "unknown",
+    "licence": "unknown",
+    "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/CrabInHoney/urlbert-tiny-v1-phishing-classifier (Caused by NameRe"
+  },
+  {
+    "key": "m2_text_phish",
+    "slot": "M2_TEXT_PHISH",
+    "repo_id": "ealvaradob/bert-phishing-text",
+    "status": "failed",
+    "revision": "unknown",
+    "licence": "unknown",
+    "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/ealvaradob/bert-phishing-text (Caused by NameResolutionError(\"<ur"
+  },
+  {
+    "key": "m2_text_spam",
+    "slot": "M2_TEXT_SPAM",
+    "repo_id": "mrm8488/bert-tiny-finetuned-sms-spam-detection",
+    "status": "failed",
+    "revision": "unknown",
+    "licence": "unknown",
+    "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/mrm8488/bert-tiny-finetuned-sms-spam-detection (Caused by NameRes"
+  },
+  {
+    "key": "m3_social_xbot",
+    "slot": "M3_SOCIAL",
+    "repo_id": "prithivMLmods/x-bot-profile-detection",
+    "status": "failed",
+    "revision": "unknown",
+    "licence": "unknown",
+    "error": "(MaxRetryError('HTTPSConnectionPool(host=\\'huggingface.co\\', port=443): Max retries exceeded with url: /api/models/prithivMLmods/x-bot-profile-detection (Caused by NameResolutionEr"
+  }
+]
