@@ -1,0 +1,47 @@
+# Pretrained Hugging Face model registry (CPU-only, cached)
+models:
+  m1_url_main:
+    repo_id: ealvaradob/bert-phishing-url
+    slot: M1_URL
+    max_length: 128
+    batch_size: 64
+    malicious_labels: ["phishing", "malicious", "LABEL_1", "1"]
+    benign_labels: ["benign", "legitimate", "safe", "LABEL_0", "0"]
+    revision: main
+
+  m1_url_tiny:
+    repo_id: CrabInHoney/urlbert-tiny-v3-phishing-classifier
+    fallback_repo_id: CrabInHoney/urlbert-tiny-v1-phishing-classifier
+    slot: M1_URL_TINY
+    max_length: 128
+    batch_size: 128
+    malicious_labels: ["phishing", "malicious", "LABEL_1", "1"]
+    benign_labels: ["benign", "legitimate", "safe", "LABEL_0", "0"]
+    revision: main
+
+  m2_text_phish:
+    repo_id: ealvaradob/bert-phishing-text
+    slot: M2_TEXT_PHISH
+    max_length: 256
+    batch_size: 32
+    malicious_labels: ["phishing", "malicious", "LABEL_1", "1"]
+    benign_labels: ["benign", "legitimate", "safe", "LABEL_0", "0"]
+    revision: main
+
+  m2_text_spam:
+    repo_id: mrm8488/bert-tiny-finetuned-sms-spam-detection
+    slot: M2_TEXT_SPAM
+    max_length: 128
+    batch_size: 128
+    malicious_labels: ["spam", "LABEL_1", "1"]
+    benign_labels: ["ham", "LABEL_0", "0"]
+    revision: main
+
+  m3_social_xbot:
+    repo_id: prithivMLmods/x-bot-profile-detection
+    slot: M3_SOCIAL
+    max_length: 128
+    batch_size: 64
+    malicious_labels: ["bot", "LABEL_1", "1"]
+    benign_labels: ["human", "genuine", "LABEL_0", "0"]
+    revision: main
